@@ -1,5 +1,5 @@
 """
-INTERNAL ONLY — 全 2,646 個 pipeline 在 test set 上的 evaluation
+INTERNAL ONLY — 全 2,205 個 pipeline 在 test set 上的 evaluation
 用對的算式: 0.4 × MCC + 0.3 × AUC + 0.3 × Recall
 
 ⚠️ 結果是否寫進論文由用戶決定
@@ -83,11 +83,9 @@ feature_subsets = {}
 for name, kind, val in FEATURE_SUBSETS:
     if kind == 'top':
         feats = freq_df.head(val)['feature'].tolist()
-    elif kind == 'threshold':
-        feats = freq_df[freq_df['selection_frequency'] >= val]['feature'].tolist()
     feature_subsets[name] = feats
 
-# 構造所有 2,646 個組合
+# 構造所有 2,205 個組合
 combos = []
 for imp in IMPUTERS:
     for mod in MODELS:

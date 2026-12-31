@@ -76,8 +76,6 @@ feature_subsets = {}
 for name, kind, val in FEATURE_SUBSETS:
     if kind == 'top':
         feats = freq_df.head(val)['feature'].tolist()
-    elif kind == 'threshold':
-        feats = freq_df[freq_df['selection_frequency'] >= val]['feature'].tolist()
     feature_subsets[name] = feats
 
 # 載入 ranked 結果

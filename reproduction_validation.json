@@ -1,6 +1,6 @@
 {
   "validation_date": "2026-09-08",
-  "scope": "重新執行正式特徵選擇與最終模型；未重跑全部2646候選或全部延伸分析",
+  "scope": "重新執行正式特徵選擇與最終模型；未重跑全部2205候選或全部延伸分析",
   "selection_counts_matched": 35,
   "published_tree_count_matched": 100,
   "feature_order_matched": 30,

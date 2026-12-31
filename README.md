@@ -12,7 +12,7 @@ XGBoost（100 棵樹）＋KNN k=7＋StandardScaler＋SMOTEENN＋Top30。
 `submission_config.json` 保存設定、35 個特徵的參考選中次數及投稿指標；參考值來自現行實驗CSV，僅作核對，不參與模型擬合。
 
 測試集154人、37個事件：TP29、FP39、FN8、TN78；sensitivity 0.7838、specificity 0.6667、AUC 0.7404、MCC 0.3876、composite 0.6123。
-最終配置是以全部2,646個候選的測試集分數選出，該測試集亦用於報告效能，因此存在選擇樂觀偏誤。這不是完全未參與模型選擇的外部驗證。
+最終配置是以全部2,205個候選的測試集分數選出，該測試集亦用於報告效能，因此存在選擇樂觀偏誤。這不是完全未參與模型選擇的外部驗證。
 同配置的CV AUC為0.6266。這兩個數值不構成真實外部效能的保證上下界。
 
 ## 安裝
@@ -51,8 +51,8 @@ python 04_train_final_model.py --data-dir /absolute/path/to/02_experiment_csv --
 | `05_final_model_evaluation.py` | 同一最終模型的重訓評估入口 |
 | `submission_pipeline.py` | 03、04、05共用實作 |
 | `submission_config.json` | 已發表配置與彙總參考數值 |
-| `06_joint_search.py` | 7填補×9演算法×7不平衡×6特徵子集，10-fold CV |
-| `07_full_test_eval.py` | 在完整train重新訓練全部2,646候選，再評估test |
+| `06_joint_search.py` | 7填補×9演算法×7不平衡×5特徵子集，10-fold CV |
+| `07_full_test_eval.py` | 在完整train重新訓練全部2,205候選，再評估test |
 | `08_test_eval_top10.py` | CV前10候選的補充比較，不負責選出投稿最終模型 |
 
 早期03、RandomForest版04與05保留於Git歷史。現行入口不再執行那些版本。
@@ -72,7 +72,7 @@ python 07_full_test_eval.py
 
 03輸出的檔名正是06、07所讀的`bootstrap_selection_frequency_clean.csv`。輸出目錄請使用新目錄，或先備份舊產物。
 
-06的CV排序是三個指標百分位排名的平均；07的test排序是`0.4*MCC + 0.3*AUC + 0.3*sensitivity`。以後者公式重算CV時，最終配置排名522；06的百分位排序是另一個數值，不能混用。
+06的CV排序是三個指標百分位排名的平均；07的test排序是`0.4*MCC + 0.3*AUC + 0.3*sensitivity`。以後者公式重算CV時，最終配置排名446；06的百分位排序是另一個數值，不能混用。
 CV內填補、標準化與重採樣逐折擬合；兩階段特徵選擇則在完整train做一次，沒有在各折重做。這是既有實驗設計，應保留其限制。
 
 ## 模型JSON與資料保護

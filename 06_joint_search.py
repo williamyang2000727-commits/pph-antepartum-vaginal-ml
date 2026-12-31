@@ -20,8 +20,8 @@ Reduced Joint Search Experiment (2026-06-05)
 - imputation: 7 種 (KNN k=1/3/5/7/10 + MICE + Median)
 - algorithm:  9 種(各家族代表 + GaussianNB 弱基線)
 - imbalance:  7 種(各家族代表 + None 對照)
-- feature:    6 種(top_8/15/20/25/30 + threshold_45)
-總:7 × 9 × 7 × 6 = 2,646 unique pipelines × 10-fold CV = 26,460 fits
+- feature:    5 種(top_8/15/20/25/30)
+總:7 × 9 × 7 × 5 = 2,205 unique pipelines × 10-fold CV = 22,050 fits
 """
 
 import sys
@@ -173,7 +173,7 @@ IMBALANCES = ['SMOTE', 'ADASYN', 'RandomUndersampling', 'SMOTEENN', 'SMOTETomek'
 
 
 # =====================================================================
-# 4. Feature subsets(6 種:top_8/15/20/25/30 + threshold_45)
+# 4. Feature subsets(5 種:top_8/15/20/25/30)
 # =====================================================================
 FEATURE_SUBSETS = [
     ('Top8', 'top', 8),
@@ -181,7 +181,6 @@ FEATURE_SUBSETS = [
     ('Top20', 'top', 20),
     ('Top25', 'top', 25),
     ('Top30', 'top', 30),
-    ('Threshold45', 'threshold', 0.45),
 ]
 
 
@@ -320,8 +319,6 @@ def main():
     for name, kind, val in FEATURE_SUBSETS:
         if kind == 'top':
             feats = freq_df.head(val)['feature'].tolist()
-        elif kind == 'threshold':
-            feats = freq_df[freq_df['selection_frequency'] >= val]['feature'].tolist()
         feature_subsets[name] = feats
         print(f'  Feature subset {name}: {len(feats)} features')
 
