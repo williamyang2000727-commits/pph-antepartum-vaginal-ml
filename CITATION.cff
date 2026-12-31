@@ -21,13 +21,13 @@ authors:
   - given-names: Yen-Wei
     family-names: Chu
     affiliation: "Graduate Institute of Genomics and Bioinformatics, National Chung Hsing University"
-version: 1.0.0
+version: 1.1.0
 license: MIT
-doi: 10.5281/zenodo.23288119
+doi: 10.5281/zenodo.25850448
 identifiers:
   - type: doi
-    value: 10.5281/zenodo.23288119
-    description: "Version 1.0.0, the version cited in the manuscript"
+    value: 10.5281/zenodo.25850448
+    description: "Version 1.1.0, the version cited in the manuscript"
   - type: doi
     value: 10.5281/zenodo.23288118
     description: "All versions (concept DOI)"
